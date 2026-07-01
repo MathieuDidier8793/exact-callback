@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Exact Online — autorisatie voltooid</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; }
+  code { background: #f0f0f0; padding: 12px; display: block; word-break: break-all; border-radius: 6px; font-size: 14px; }
+  button { margin-top: 12px; padding: 8px 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h2>Autorisatie ontvangen</h2>
+  <p>Kopieer de code hieronder en geef ze door:</p>
+  <code id="code">(geen code gevonden in URL)</code>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent)">Kopieer</button>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    if (code) document.getElementById('code').textContent = code;
+  </script>
+</body>
+</html>
